@@ -1,0 +1,12 @@
+class Solution:
+    def getPairs(self, arr):
+        seen = set()
+        res = set()
+        
+        for num in arr:
+            if -num in seen:
+                pair = tuple(sorted((num, -num)))
+                res.add(pair)
+            seen.add(num)
+        
+        return sorted(res)
